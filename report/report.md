@@ -44,7 +44,7 @@ After cleaning: 316,981 delivered orders.
 | Night store | 0.00 | 70.23 |
 | Contribution | 97.17 | -21.52 |
 
-Refunds are reported separately and not deducted here (assumption).
+Refunds are reported separately and not deducted here (assumption). SQL: [sql/02_margin.sql](../sql/02_margin.sql).
 
 ### Contribution per order by hour band and city (₹)
 
@@ -59,22 +59,22 @@ Refunds are reported separately and not deducted here (assumption).
 
 ## 3. The 12 questions
 
-SQL (MySQL) for all 12 questions: [sql/03_questions.sql](../sql/03_questions.sql).
+MySQL queries (full file: [sql/03_questions.sql](../sql/03_questions.sql)). `orders` = cleaned orders, `d` = delivered orders since launch, `ref` = refunds summed by original order_id, `s` = night stores per city (n), `nights` = number of nights since launch.
 
-| Q | Question | Answer |
+| Q | Answer | Query |
 |---|---|---|
-| 1 | Delivered orders | 316,981 |
-| 2 | Net GMV by city | Bengaluru ₹3,21,23,772; Mumbai ₹2,91,64,027; Gurugram ₹1,70,17,373; Hyderabad ₹1,68,15,853 |
-| 3 | Night share of orders | 16.89% |
-| 4 | Average order value | Night ₹475.08, day ₹575.30 |
-| 5 | On-time | Night 80.31%, day 66.58% |
-| 6 | Contribution per order | Night -₹21.52, day ₹97.17 |
-| 7 | Worst city at night | Hyderabad (-₹52.14) |
-| 8 | Night repeat rate | 85.72% |
-| 9 | Refund rate | Night 2.72%, day 1.81% |
-| 10 | Duplicate rows removed | 3,702 |
-| 11 | UTC rows | 102,224 |
-| 12 | Night orders per user | Free 0.7467, control 0.6501, lift 14.85% |
+| 1 | 316,981 delivered orders | `SELECT COUNT(*) FROM orders WHERE status='DELIVERED'` |
+| 2 | Net GMV: Bengaluru ₹3,21,23,772; Mumbai ₹2,91,64,027; Gurugram ₹1,70,17,373; Hyderabad ₹1,68,15,853 | `SELECT city, SUM(gmv+COALESCE(refund,0)) FROM d LEFT JOIN ref USING (order_id) GROUP BY city ORDER BY 2 DESC` |
+| 3 | 16.89% night orders | `SELECT AVG(period='night')*100 FROM d` |
+| 4 | AOV: night ₹475.08, day ₹575.30 | `SELECT period, AVG(gmv) FROM d GROUP BY period` |
+| 5 | On-time: night 80.31%, day 66.58% | `SELECT period, AVG(COALESCE(delivered_minutes<=promised_minutes,0))*100 FROM d GROUP BY period` |
+| 6 | Margin per order: night -₹21.52, day ₹97.17 | `SELECT period, (SUM(margin)-IF(period='night',(SELECT SUM(night_enabled) FROM stores)*nights*2300,0))/COUNT(*) FROM d GROUP BY period` |
+| 7 | Hyderabad (-₹52.14) | `SELECT d.city, (SUM(margin)-MAX(s.n)*nights*2300)/COUNT(*) FROM d JOIN s USING (city) WHERE period='night' GROUP BY d.city ORDER BY 2` |
+| 8 | 85.72% repeat | `SELECT AVG(c>=2)*100 FROM (SELECT customer_id, COUNT(*) c FROM d WHERE period='night' GROUP BY 1) k` |
+| 9 | Refund rate: night 2.72%, day 1.81% | `SELECT period, -SUM(COALESCE(refund,0))/SUM(gmv)*100 FROM d LEFT JOIN ref USING (order_id) GROUP BY period` |
+| 10 | 3,702 duplicates | `SELECT COUNT(*)-COUNT(DISTINCT order_id,status) FROM raw_orders` |
+| 11 | 102,224 UTC rows | `SELECT SUM(created_at LIKE '%Z') FROM raw_orders` |
+| 12 | Free 0.7467, control 0.6501, lift 14.85% | `SELECT experiment_group, COUNT(d.order_id)/COUNT(DISTINCT e.customer_id) FROM experiment_assignment e LEFT JOIN d ON d.customer_id=e.customer_id AND d.period='night' GROUP BY 1` |
 
 ## 4. Experiment readout
 
