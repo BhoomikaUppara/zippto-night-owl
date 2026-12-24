@@ -1,5 +1,6 @@
 import pandas as pd
 import streamlit as st
+import altair as alt
 
 st.set_page_config(page_title="Zippto Night Owl", layout="wide")
 st.title("Zippto Night Owl Dashboard")
@@ -35,10 +36,17 @@ c.metric("On-time", f"{df.on_time.mean()*100:.2f}%")
 
 # charts
 left, right = st.columns(2)
+
 left.subheader("Margin per order by hour band")
-left.bar_chart(df.groupby("hour_band").margin.mean())
+hb = df.groupby("hour_band", as_index=False).margin.mean()
+left.altair_chart(alt.Chart(hb).mark_bar().encode(
+    x=alt.X("hour_band", sort=["Night (12-4 AM)", "Morning", "Afternoon", "Evening"]),
+    y="margin"), width="stretch")
+
 right.subheader("Margin per order by city")
-right.bar_chart(df.groupby("city").margin.mean())
+ct = df.groupby("city", as_index=False).margin.mean()
+right.altair_chart(alt.Chart(ct).mark_bar().encode(x="city", y="margin"), width="stretch")
+
 left.subheader("Weekly orders")
 left.line_chart(df.groupby("week").size())
 right.subheader("Weekly margin per order")
