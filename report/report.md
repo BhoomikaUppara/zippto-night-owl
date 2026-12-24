@@ -89,6 +89,8 @@ Randomisation: 21,098 free delivery and 20,902 control (chi-square p = 0.339), a
 
 Novelty effect: weekly lift in orders was 36.6, 27.2, 12.0, 14.4, 10.2, 12.5, 7.5 and 0.0% (weeks 1 to 8).
 
+Pre-launch check: day orders per user in the 8 weeks before launch were 3.408 (free delivery) and 3.414 (control), p = 0.826. I found no significant difference between the groups before the offer.
+
 ## Bonus: do night users order more during the day?
 
 Day orders per user, 8 weeks before and after launch: night users 3.454 to 3.439, other users 3.399 to 3.437. Night users were not randomly chosen, so the fairer test is the experiment: free delivery minus control = +0.033 day orders per user (p = 0.275), not significant. I found no evidence that night delivery builds a day-time habit.
