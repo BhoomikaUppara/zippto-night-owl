@@ -11,7 +11,7 @@ Author: Uppara Bhoomika
 2. The loss is uneven: Bengaluru -₹1.77 and Mumbai -₹9.41, against Gurugram -₹50.65 and Hyderabad -₹52.14.
 3. Free delivery raised night orders per user by 14.85% overall, but the lift fell from 36.6% in week 1 to about 0% in week 8, and margin per assigned user (before store cost) fell by ₹12.48.
 
-**Estimate without free delivery** (control-group behaviour applied to all users): Bengaluru about +₹8, Mumbai about -₹1, Gurugram about -₹46, Hyderabad about -₹43 per night order.
+**Estimate without free delivery** (control-group behaviour applied to all users; calculated by the AI, code not in this repo): Bengaluru about +₹8, Mumbai about -₹1, Gurugram about -₹46, Hyderabad about -₹43 per night order.
 
 **Risks**
 - This is an estimate, not a tested result. Mumbai is only near break-even.
@@ -59,22 +59,22 @@ Refunds are reported separately and not deducted here (assumption).
 
 ## 3. The 12 questions
 
-Full code: [notebooks/02_cleaning.ipynb](../notebooks/02_cleaning.ipynb). `d` = delivered orders since launch, `night` = night rows of `d`, `x` = `d` with refunds joined.
+SQL (MySQL) for all 12 questions: [sql/03_questions.sql](../sql/03_questions.sql).
 
-| Q | Answer | Query |
+| Q | Question | Answer |
 |---|---|---|
-| 1 | 316,981 | `(o.status=="DELIVERED").sum()` |
-| 2 | Bengaluru ₹3,21,23,772; Mumbai ₹2,91,64,027; Gurugram ₹1,70,17,373; Hyderabad ₹1,68,15,853 | `x.groupby("city").net_gmv.sum()` |
-| 3 | 16.89% | `(d.period=="night").mean()*100` |
-| 4 | Night ₹475.08, day ₹575.30 | `d.groupby("period").gmv.mean()` |
-| 5 | Night 80.31%, day 66.58% | `on_time.groupby(d.period).mean()*100` |
-| 6 | Night -₹21.52, day ₹97.17 | `s.per_order` |
-| 7 | Hyderabad (-₹52.14) | `(c["sum"]-city_cost)/c["count"]` |
-| 8 | 85.72% | `(k>=2).mean()*100` |
-| 9 | Night 2.72%, day 1.81% | `-t9.refund/t9.gmv*100` |
-| 10 | 3,702 | `len(raw)-len(raw.drop_duplicates(subset=["order_id","status"]))` |
-| 11 | 102,224 | `raw.created_at.str.endswith("Z").sum()` |
-| 12 | Free 0.7467, control 0.6501, lift 14.85% | `orders/e.experiment_group.value_counts()` |
+| 1 | Delivered orders | 316,981 |
+| 2 | Net GMV by city | Bengaluru ₹3,21,23,772; Mumbai ₹2,91,64,027; Gurugram ₹1,70,17,373; Hyderabad ₹1,68,15,853 |
+| 3 | Night share of orders | 16.89% |
+| 4 | Average order value | Night ₹475.08, day ₹575.30 |
+| 5 | On-time | Night 80.31%, day 66.58% |
+| 6 | Contribution per order | Night -₹21.52, day ₹97.17 |
+| 7 | Worst city at night | Hyderabad (-₹52.14) |
+| 8 | Night repeat rate | 85.72% |
+| 9 | Refund rate | Night 2.72%, day 1.81% |
+| 10 | Duplicate rows removed | 3,702 |
+| 11 | UTC rows | 102,224 |
+| 12 | Night orders per user | Free 0.7467, control 0.6501, lift 14.85% |
 
 ## 4. Experiment readout
 
@@ -95,8 +95,10 @@ Day orders per user, 8 weeks before and after launch: night users 3.454 to 3.439
 
 ## 5. AI judgment
 
-**Where AI helped:** I used Claude (an AI assistant) to plan the steps, run the dataset first, write the Python and Streamlit code, propose the decision options and draft this report. I chose the option.
+**Where AI helped:** I used Claude (an AI assistant) to plan the steps, run the dataset first, write the Python, SQL and Streamlit code, propose the decision options and draft this report. I chose the option.
 
-**How I checked it:** I ran each notebook cell myself and compared the outputs with the values the AI expected, and checked that the dashboard night margin (-₹21.52) matches the notebook.
+**How I checked it:** I ran the notebook cells and the SQL queries myself and compared the outputs. The SQL answers to the 12 questions matched the Python answers, and the dashboard night margin (-₹21.52) matched too.
+
+**Why SQL as well:** I first did the analysis in Python, then redid cleaning, margin and the 12 questions in MySQL, because I am more comfortable with SQL. Statistics and the dashboard are in Python.
 
 **One place AI was wrong:** the first dashboard chart code from the AI did not show the night bar, because the negative value was cut off. It was found while checking a screenshot of my dashboard, and the chart was changed to Altair.
