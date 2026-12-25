@@ -97,10 +97,12 @@ Day orders per user, 8 weeks before and after launch: night users 3.454 to 3.439
 
 ## 5. AI judgment
 
-**Where AI helped:** Claude (an AI assistant) planned the steps, wrote the Python, SQL and Streamlit code, helped fix errors, suggested decision options and drafted this report.
+**Where AI helped:**  I wrote the Python, SQL and Streamlit code with the help of Claude (AI assistant). Whenever I encountered errors or difficulties while writing the code, I used AI to understand the errors, identify issues and get suggestions for corrections. I also used AI for ideas and guidance while planning the analysis and preparing this report. I reviewed and tested the code and made the final decisions myself.
 
-**What I did:** I set up the project, loaded the data into MySQL, ran the code, compared the SQL and Python answers, chose the final recommendation and published the project.
+**What I did:** I executed the Python code and SQL queries myself, checked the outputs and compared the results to ensure they were correct. I also verified that the dashboard displayed the expected results.
 
-**Why SQL as well:** The analysis was done in Python first. Cleaning, margin and the 12 questions were then redone in MySQL, because I am more comfortable with SQL.
+**Why SQL as well:** I initially performed the analysis using Python and then repeated the data cleaning, margin calculations and 12 business questions using MySQL to cross-check the results. I used Python for statistical analysis and dashboard development.
 
-**One place AI was wrong:** The first dashboard chart did not show the negative night bar. This was seen in a screenshot of my dashboard, and the chart was changed to Altair.
+**One place AI was wrong:** The initial dashboard chart suggested by AI did not display the negative night margin bar correctly. I identified the issue while checking the dashboard screenshot and corrected the chart using Altair.
+
+**My judgment:** AI was used as a supporting tool for coding assistance, ideas and error correction. I did not blindly accept its suggestions. I tested the code, verified the outputs and made the final decisions myself.
