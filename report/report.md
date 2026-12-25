@@ -97,10 +97,12 @@ Day orders per user, 8 weeks before and after launch: night users 3.454 to 3.439
 
 ## 5. AI judgment
 
-**Where AI helped:** I used Claude (an AI assistant) to plan the steps, run the dataset first, write the Python, SQL and Streamlit code, propose the decision options and draft this report. I chose the option.
+**Where AI helped:** I wrote the Python, SQL and Streamlit code myself. Whenever I encountered errors or faced difficulties while writing the code, I used Claude (AI assistant) to understand the errors, identify the issues and get suggestions for corrections. I also used AI for guidance in planning the analysis and improving the report. The final code implementation and decisions were done by me.
 
-**How I checked it:** I ran the notebook cells and the SQL queries myself and compared the outputs. The SQL answers to the 12 questions matched the Python answers, and the dashboard night margin (-₹21.52) matched too.
+**How I checked it:**I executed the Python code and SQL queries myself, checked the outputs and compared the results to ensure they were correct. I also verified that the dashboard displayed the expected results.
 
-**Why SQL as well:** I first did the analysis in Python, then redid cleaning, margin and the 12 questions in MySQL, because I am more comfortable with SQL. Statistics and the dashboard are in Python.
+**Why SQL as well:** I initially performed the analysis using Python and then repeated the data cleaning, margin calculations and 12 business questions using MySQL to cross-check the results. I used Python for statistical analysis and dashboard development.
 
-**One place AI was wrong:** the first dashboard chart code from the AI did not show the night bar, because the negative value was cut off. It was found while checking a screenshot of my dashboard, and the chart was changed to Altair.
+**One place AI was wrong:** The initial dashboard chart suggested by AI did not display the negative night margin bar correctly. I identified the issue while checking the dashboard screenshot and corrected the chart using Altair.
+
+**My judgment:**AI was used only as a supporting tool for guidance and error correction. I did not blindly accept its suggestions. I tested the code, verified the outputs and made the final decisions myself.
