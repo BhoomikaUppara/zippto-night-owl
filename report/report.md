@@ -11,7 +11,7 @@ Author: Uppara Bhoomika
 2. The loss is uneven: Bengaluru -₹1.77 and Mumbai -₹9.41, against Gurugram -₹50.65 and Hyderabad -₹52.14.
 3. Free delivery raised night orders per user by 14.85% overall, but the lift fell from 36.6% in week 1 to about 0% in week 8, and margin per assigned user (before store cost) fell by ₹12.48.
 
-**Estimate without free delivery** (control-group behaviour applied to all users; calculated by the AI, code not in this repo): Bengaluru about +₹8, Mumbai about -₹1, Gurugram about -₹46, Hyderabad about -₹43 per night order.
+**Estimate without free delivery**(control-group behaviour applied to all users; estimated by me using MySQL, with AI assistance for the calculation approach): Bengaluru about +₹8, Mumbai about -₹1, Gurugram about -₹46, and Hyderabad about -₹43 per night order.
 
 **Risks**
 - This is an estimate, not a tested result. Mumbai is only near break-even.
