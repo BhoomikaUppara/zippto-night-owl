@@ -103,6 +103,6 @@ Day orders per user, 8 weeks before and after launch: night users 3.454 to 3.439
 
 **Why SQL as well:** I initially performed the analysis using Python and then repeated the data cleaning, margin calculations and 12 business questions using MySQL to cross-check the results. I used Python for statistical analysis and dashboard development.
 
-**One place AI was wrong:** The initial dashboard chart suggested by AI did not display the negative night margin bar correctly. I identified the issue while checking the dashboard screenshot and corrected the chart using Altair.
+**One place AI was wrong:** The initial dashboard chart suggested by AI did not display the negative night margin bar correctly.I identified the issue while checking the dashboard screenshot and corrected the chart using Altair.
 
 **My judgment:** AI was used as a supporting tool for coding assistance, ideas and error correction. I did not blindly accept its suggestions. I tested the code, verified the outputs and made the final decisions myself.
